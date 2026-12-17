@@ -25,7 +25,7 @@ const projects = [
     icon: Landmark,
     theme: "amber",
     status: "En ligne",
-    demo: "https://patrimoine.site.je/",
+    demo: "https://patrimoine.ct.ws/",
     github: null,
     featured: true,
   },
