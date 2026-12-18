@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Users,
   Monitor,
+  ShieldCheck,
   Layers3,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -71,9 +72,28 @@ const projects = [
     github: "https://github.com/Rjeb-Anas/Portfolio",
     featured: false,
   },
+  {
+    number: "05",
+    title: "File Integrity Checker",
+    subtitle: "Cybersécurité",
+    description:
+      "Cet outil détecte les différences entre deux fichiers, même si un seul octet a changé. PHP calcule et compare leurs empreintes SHA-256, puis affiche le résultat sans conserver les fichiers.",
+    technologies: ["PHP", "JavaScript", "HTML", "CSS", "SHA-256"],
+    icon: ShieldCheck,
+    theme: "emerald",
+    status: "En ligne",
+    demo: "https://fic.ct.ws/",
+    github: "https://github.com/Rjeb-Anas/FIC",
+  },
 ];
 
 const themes = {
+  emerald: {
+    background: "bg-emerald-50",
+    color: "text-emerald-700",
+    accent: "from-emerald-500/15 to-teal-400/5",
+    border: "group-hover:border-emerald-200",
+  },
   amber: {
     background: "bg-amber-50",
     color: "text-amber-700",
@@ -103,6 +123,7 @@ const themes = {
 function ProjectCard({ project, index }) {
   const Icon = project.icon;
   const theme = themes[project.theme];
+  const wide = projects.length % 2 === 1 && index === projects.length - 1;
 
   return (
     <motion.article
@@ -110,11 +131,11 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, delay: index * 0.08 }}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 ${theme.border}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/60 ${theme.border} ${wide ? "md:col-span-2 md:flex-row" : ""}`}
     >
       {/* Visual header */}
       <div
-        className={`relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br ${theme.accent} bg-slate-50`}
+        className={`relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br ${theme.accent} bg-slate-50 ${wide ? "md:h-auto md:w-1/3" : ""}`}
       >
         <div className="absolute inset-0 opacity-40">
           <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full border border-slate-300/70" />
@@ -155,7 +176,7 @@ function ProjectCard({ project, index }) {
         </div>
 
         {/* Technologies */}
-        <div className="mt-7">
+        <div className={wide ? "my-7" : "mt-7"}>
           <div className="mb-3 flex items-center gap-2">
             <Layers3 size={14} className="text-slate-400" />
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
@@ -242,7 +263,7 @@ export default function Projects() {
 
             <div className="flex items-center gap-3 text-sm font-semibold text-slate-400">
               <FolderGit2 size={18} />
-              <span>04 projets présentés</span>
+              <span>{String(projects.length).padStart(2, "0")} projets présentés</span>
             </div>
           </div>
         </motion.div>
