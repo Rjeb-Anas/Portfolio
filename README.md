@@ -1,16 +1,34 @@
-# React + Vite
+# Anass Rjeb — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[Consulter le portfolio](https://rjeb-anas.github.io/Portfolio/)
 
-Currently, two official plugins are available:
+Étudiant en licence de cybersécurité à la FST de Fès, je présente ici mes projets, mes compétences et mon parcours. Le site réunit notamment un outil de vérification d’intégrité par SHA-256, un simulateur VLAN et STP et une plateforme dédiée au patrimoine.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Développement
 
-## React Compiler
+Le site utilise React et Vite. Les polices Geist et les illustrations sont servies avec le site.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Avec Node.js 22 et npm, depuis la racine du dépôt, lancez les commandes suivantes.
 
-## Expanding the Oxlint configuration
+```sh
+npm ci
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Organisation
+
+- `src/components/` contient la navigation, l’illustration et les sections du portfolio.
+- `src/data/projects.js` regroupe les projets, les liens de démonstration et les dépôts.
+- `src/data/profile.js` contient les liens professionnels et celui du CV.
+- `src/index.css` définit les styles, la navigation mobile et la prise en charge des préférences de mouvement réduit.
+- `public/` contient le CV, les aperçus des projets et un extrait de l’attestation de cours.
+
+## Publication
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+Le site utilise le chemin `/Portfolio/`. À chaque mise à jour de `main`, GitHub Actions compile le site et publie le contenu de `dist/` sur la branche `gh-pages`.
