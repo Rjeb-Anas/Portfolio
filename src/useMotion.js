@@ -53,7 +53,7 @@ export default function useMotion() {
         surface.style.removeProperty("--my");
       };
       surface.addEventListener("pointermove", event => {
-        if (!motion.matches || !pointer.matches || event.pointerType !== "mouse" || surface.dataset.still === "true") return;
+        if (!motion.matches || !pointer.matches || event.pointerType !== "mouse") return;
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
           const box = surface.getBoundingClientRect();

@@ -1,5 +1,3 @@
-.motionToggle { display: none }
-
 /* Les états de base sont ceux de la page entièrement affichée. */
 @media (prefers-reduced-motion: no-preference) {
   :root {
@@ -53,24 +51,8 @@
   }
   .reflection { animation: shine 7s ease-in-out .8s infinite }
   .rimLight { animation: trace 7s ease-in-out .6s infinite }
-  .heroGrid { position: relative }
-  .motionToggle {
-    display: inline-flex;
-    position: absolute;
-    bottom: 16px;
-    right: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    color: #b3c5d3;
-    border: 1px solid #304052;
-    background: #0a1623b3;
-  }
-  .motionToggle:hover { border-color: var(--mint); color: var(--mint) }
   .hero.paused :is(.shield, .shield *),
-  .hero:is(.paused, [data-still=true]) .availability i::after,
-  .hero[data-still=true] :is(.pulse, .reflection, .rimLight, .wave) { animation-play-state: paused }
-  .hero[data-still=true] .float { animation-play-state: running, paused }
+  .hero.paused .availability i::after { animation-play-state: paused }
   @keyframes power-on { from { opacity: 0 } }
   @keyframes assemble { from { translate: 0 34px; opacity: 0 } }
   @keyframes emerge { from { translate: 0 54px; opacity: 0 } }
@@ -129,7 +111,7 @@
   .button:active, .contactLink:active { transform: scale(.97) }
 
   @media (hover: hover) and (pointer: fine) {
-    .hero[data-still=false] .parallax {
+    .hero .parallax {
       translate: calc(var(--mx, 0) * 18px) calc(var(--my, 0) * 10px);
       transition: translate .48s var(--settle);
     }
