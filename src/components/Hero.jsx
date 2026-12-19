@@ -1,11 +1,14 @@
-import { ArrowDown, Download, MapPin } from "lucide-react";
+import { useState } from "react";
+import { ArrowDown, Download, MapPin, Pause, Play } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { cv, github, linkedin } from "../data/profile";
 import Shield from "./Shield";
 
 export default function Hero() {
+  const [still, setStill] = useState(false);
+  const label = still ? "Relancer les animations d’accueil" : "Mettre les animations d’accueil en pause";
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" data-still={still}>
       <div className="wrap heroGrid">
         <div className="intro">
           <span className="availability"><i/> En recherche de stage</span>
@@ -23,6 +26,9 @@ export default function Hero() {
           </div>
         </div>
         <Shield/>
+        <button className="motionToggle" aria-label={label} title={label} onClick={() => setStill(value => !value)}>
+          {still ? <Play size={15}/> : <Pause size={15}/>}
+        </button>
       </div>
     </section>
   );

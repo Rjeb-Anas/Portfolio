@@ -70,11 +70,12 @@ h1 span, h2 span { color: var(--mint) }
 .navbar { height: var(--nav) }
 .brand { font-size: 20px; font-weight: 600; letter-spacing: -.04em; gap: 12px }
 .brand img { width: 40px; height: auto }
-nav { display: flex; align-items: center; gap: clamp(22px, 3.1vw, 46px) }
+nav { display: flex; position: relative; align-items: center; gap: clamp(22px, 3.1vw, 46px) }
 nav a, .contactLink { font-size: 14px; font-weight: 500 }
 nav a { color: #b5c1d2; padding: 9px 0; position: relative }
 nav a[aria-current] { color: var(--mint) }
-nav a[aria-current]::after { content: ""; position: absolute; bottom: 1px; height: 2px; width: 16px; background: currentColor }
+nav::after { content: ""; position: absolute; bottom: 1px; left: -10px; height: 2px; width: 20px; background: var(--mint); border-radius: 2px; transform: translateX(var(--indicator, 35px)) }
+.readingProgress { position: absolute; inset: auto 0 -1px; height: 2px; background: linear-gradient(90deg, #1f938c, var(--mint)); transform-origin: left; transform: scaleX(0); pointer-events: none }
 .contactLink { border: 1px solid #3e7b76; color: var(--mint); padding: 9px 17px; border-radius: 9px }
 .contactLink:hover { background: #5eeaca14; border-color: var(--mint) }
 .menu { display: none }
@@ -106,15 +107,13 @@ h1 span, h2 span { margin-left: .025em }
 .actions,.social,.social span,.contactActions>div { display: flex; align-items: center }
 .actions { gap: 13px; flex-wrap: wrap }
 .button { font-size: 15px; font-weight: 600; border: 1px solid #354354; padding: 14px 22px; border-radius: 9px; background: #101a27; line-height: 1.5; gap: 10px }
-.button:hover { border-color: var(--mint); transform: translateY(-2px) }
+.button:hover { border-color: var(--mint) }
 .primary { background: var(--mint); border-color: var(--mint); color: #071d23 }
 .primary:hover { color: #071d23; background: #88f6de }
 .social { color: #b6c3d4; font-size: 14px; gap: 22px; margin-top: 32px; font-weight: 500 }
 .social svg { width: 18px; height: 18px }
 .social span { gap: 7px; font-weight: 400; border-left: 1px solid #354354; padding-left: 22px; line-height: 1.35 }
 .shield { display: block; width: 128%; margin: -8% 0 -8% -13%; max-width: none }
-.pulse { animation: flow 6s linear infinite }
-@keyframes flow { to { stroke-dashoffset: -460 } }
 
 /* Réalisations */
 .section { padding-block: clamp(65px,6.2vw,95px); border-top: 1px solid var(--line) }
@@ -134,7 +133,6 @@ h1 span, h2 span { margin-left: .025em }
 .stp { background: linear-gradient(120deg,#223756,#345994) }
 .patrimoine { background: linear-gradient(120deg,#614339,#a9794e) }
 .browser { overflow: hidden; border-radius: 8px; border: 1px solid #ffffff80; background: #fff; box-shadow: 0 6px 28px #040c1d56; transition: transform .35s }
-.preview:hover .browser { transform: translateY(-4px) }
 .browserTop { background: #e6edf2; padding: 5px 8px; display: flex; gap: 4px }
 .browserTop i { width: 5px; height: 5px; background: #9baabb; border-radius: 50% }
 .browser img { width: 100%; height: auto }
@@ -151,7 +149,10 @@ h1 span, h2 span { margin-left: .025em }
 .projectLinks a { gap: 6px; color: #c3ccda }
 .othersToggle { display: flex; margin: 30px auto 0; padding: 6px 14px; color: #c6d0df }
 .othersToggle[aria-expanded=true] svg { transform: rotate(180deg) }
-#more { margin-top: 24px }
+#more { display: grid; grid-template-rows: 1fr; margin-top: 24px }
+#more[inert] { grid-template-rows: 0fr; margin-top: 0; visibility: hidden }
+.otherRows { min-height: 0; overflow: hidden; overflow: clip; overflow-clip-margin: 9px }
+#more[inert] .otherRows { overflow-clip-margin: 0 }
 .other { display: grid; grid-template-columns: 1fr 2.6fr auto; gap: 30px; border-top: 1px solid var(--line); padding: 25px 0 }
 .other h3 { font-size: 18px }
 .other span { display: flex; gap: 6px; align-items: center }
@@ -216,7 +217,7 @@ footer { border-top: 1px solid var(--line) }
   nav { display: none }
   nav.open { display: flex; position: absolute; top: 100%; inset-inline: 0; padding: 12px 4.5% 18px; align-items: stretch; flex-direction: column; gap: 2px; background: #0c1521; border-bottom: 1px solid var(--line); box-shadow: 0 22px 32px #01081552 }
   nav a { justify-content: flex-start; padding: 10px }
-  nav a[aria-current]::after { display: none }
+  nav::after { display: none }
   .heroGrid { grid-template-columns: 60% 40%; padding-block: 57px }
   .role { font-size: 20px }
   h1 { font-size: clamp(55px,8vw,68px) }

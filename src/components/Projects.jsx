@@ -52,13 +52,15 @@ export default function Projects() {
           {expanded ? "Masquer les autres projets" : "Voir les " + others.length + " autres projets"}
           <ChevronDown size={17}/>
         </button>
-        <div id="more" hidden={!expanded}>
-          {others.map(item => (
-            <a className="other" key={item.title} href={item.demo || github + "/" + item.repo} target="_blank" rel="noopener noreferrer">
-              <h3>{item.title}</h3><p>{item.description}</p>
-              <span>{item.demo ? "Voir le projet" : "Code source"} <ArrowUpRight size={16}/></span>
-            </a>
-          ))}
+        <div id="more" inert={!expanded}>
+          <div className="otherRows">
+            {others.map(item => (
+              <a className="other" key={item.title} href={item.demo || github + "/" + item.repo} target="_blank" rel="noopener noreferrer">
+                <h3>{item.title}</h3><p>{item.description}</p>
+                <span>{item.demo ? "Voir le projet" : "Code source"} <ArrowUpRight size={16}/></span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

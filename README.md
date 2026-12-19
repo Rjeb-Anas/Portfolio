@@ -20,7 +20,8 @@ npm run dev
 - `src/components/` contient la navigation, l’illustration et les sections du portfolio.
 - `src/data/projects.js` regroupe les projets, les liens de démonstration et les dépôts.
 - `src/data/profile.js` contient les liens professionnels et celui du CV.
-- `src/index.css` définit les styles, la navigation mobile et la prise en charge des préférences de mouvement réduit.
+- `src/index.css` définit les styles et la navigation mobile.
+- `src/motion.css` et `src/useMotion.js` gèrent les animations, les interactions au survol et la pause du bouclier hors écran. Le site respecte la préférence système de réduction des animations.
 - `public/` contient le CV, les aperçus des projets et l’attestation Cisco complète avec son aperçu et son PDF original.
 
 ## Publication

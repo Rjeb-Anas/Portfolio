@@ -50,6 +50,11 @@ export default function Shield() {
           <feGaussianBlur stdDeviation="6"/>
         </filter>
         <clipPath id="outline"><path d={face}/></clipPath>
+        <linearGradient id="reflection">
+          <stop stopColor="#acfff2" stopOpacity="0"/>
+          <stop offset=".7" stopColor="#acfff2" stopOpacity=".2"/>
+          <stop offset="1" stopColor="white" stopOpacity="0"/>
+        </linearGradient>
       </defs>
       <ellipse cx="360" cy="268" rx="332" ry="263" fill="url(#aura)"/>
       <g mask="url(#vignette)">
@@ -70,7 +75,7 @@ export default function Shield() {
         </g>
       )}
       {[43,20,0].map((dy,i) => (
-        <g key={dy} transform={`translate(0 ${dy})`}>
+        <g key={dy} className="plate" style={{"--layer":i}} transform={`translate(0 ${dy})`}>
           <path d={plate} transform="translate(0 9)" fill="#081625" stroke="url(#edge)" strokeWidth="1.7"/>
           <path d={plate} fill="url(#metal)" stroke="url(#edge)" strokeWidth="2"/>
           <path d={plate} transform="translate(36 35) scale(.9)" stroke="#48c9bb" strokeWidth="1" opacity=".55"/>
@@ -81,26 +86,33 @@ export default function Shield() {
       <ellipse cx="360" cy="358" rx="151" ry="47" fill="url(#aura)"/>
       {[1,.86,.6].map(s=><ellipse key={s} cx="360" cy="355" rx={110*s} ry={35*s} stroke="#50e2c5" strokeDasharray={s===.86?"2 4":"none"} opacity=".55"/>)}
       <ellipse cx="360" cy="357" rx="65" ry="6" fill="#61ffdc" opacity=".55" filter="url(#light)"/>
-      <g transform="translate(1 -20)">
-        <g transform="translate(45 -35) skewY(6) scale(.88 1)">
-          <path d={face} transform="translate(-22 8)" stroke="#319c9e" strokeWidth="2" fill="#102c40"/>
-          {range(18).map(i=><path key={i} d={face} transform={`translate(${i-19} ${(19-i)*.36})`} fill="#0c2636" stroke="url(#edge)" opacity=".65"/>)}
-          <path d={face} stroke="#34ffdf" strokeWidth="7" filter="url(#light)" opacity=".58"/>
-          <path d={face} fill="url(#glass)" stroke="url(#rim)" strokeWidth="3"/>
-          <g clipPath="url(#outline)">
-            <path d="M240 65H480V364H240z" fill="url(#dots)"/>
-            <path d="M360 67V363L224 171V108Z" fill="#a0ffe8" opacity=".09"/>
-            <path d="M360 67V363L490 132V96Z" fill="#0b3146" opacity=".28"/>
-            <path d="M243 112L360 224 479 113 360 68Z" fill="#a0ffe8" opacity=".08"/>
-            <path d="M360 67V361" stroke="#97fee4" opacity=".3"/>
-            <path d={face} transform="translate(30.6 17.9) scale(.915)" fill="#093446" fillOpacity=".35" stroke="url(#rim)" strokeWidth="1.3"/>
-            <path d={face} transform="translate(42.5 25) scale(.882)" stroke="#7bebd8" strokeDasharray="2 5" strokeWidth="1" opacity=".7"/>
-          </g>
-          <g transform="translate(360 210)">
-            <path d="M-39 -1V-24a39 39 0 0 1 78 0V0M-47 -2H47V66H-47Z" stroke="#38ffcd" strokeWidth="14" filter="url(#light)" opacity=".5"/>
-            <path d="M-33 -3V-24a33 33 0 0 1 66 0V-3" stroke="#b3fff1" strokeWidth="11"/>
-            <rect x="-50" y="-8" width="100" height="74" rx="13" fill="url(#rim)" stroke="#cafff9" strokeWidth="1.5"/>
-            <path d="M-5 29a11 11 0 1 1 10 0L8 47H-8Z" fill="#0a3944"/>
+      <ellipse className="wave" cx="360" cy="355" rx="110" ry="35" stroke="#64ffdc" opacity="0"/>
+      <g className="float" transform="translate(1 -20)">
+        <g className="parallax">
+          <g transform="translate(45 -35) skewY(6) scale(.88 1)">
+            <path d={face} transform="translate(-22 8)" stroke="#319c9e" strokeWidth="2" fill="#102c40"/>
+            {range(18).map(i=><path key={i} d={face} transform={`translate(${i-19} ${(19-i)*.36})`} fill="#0c2636" stroke="url(#edge)" opacity=".65"/>)}
+            <path d={face} stroke="#34ffdf" strokeWidth="7" filter="url(#light)" opacity=".58"/>
+            <path d={face} fill="url(#glass)" stroke="url(#rim)" strokeWidth="3"/>
+            <g clipPath="url(#outline)">
+              <path d="M240 65H480V364H240z" fill="url(#dots)"/>
+              <path d="M360 67V363L224 171V108Z" fill="#a0ffe8" opacity=".09"/>
+              <path d="M360 67V363L490 132V96Z" fill="#0b3146" opacity=".28"/>
+              <path d="M243 112L360 224 479 113 360 68Z" fill="#a0ffe8" opacity=".08"/>
+              <path d="M360 67V361" stroke="#97fee4" opacity=".3"/>
+              <path d={face} transform="translate(30.6 17.9) scale(.915)" fill="#093446" fillOpacity=".35" stroke="url(#rim)" strokeWidth="1.3"/>
+              <path d={face} transform="translate(42.5 25) scale(.882)" stroke="#7bebd8" strokeDasharray="2 5" strokeWidth="1" opacity=".7"/>
+              <g transform="skewX(-22)">
+                <rect className="reflection" x="85" y="55" width="95" height="320" fill="url(#reflection)"/>
+              </g>
+            </g>
+            <path className="rimLight" d={face} pathLength="100" stroke="#eefffa" strokeWidth="3.6" strokeLinecap="round" strokeDasharray="8 92" opacity="0"/>
+            <g className="lock" transform="translate(360 210)">
+              <path d="M-39 -1V-24a39 39 0 0 1 78 0V0M-47 -2H47V66H-47Z" stroke="#38ffcd" strokeWidth="14" filter="url(#light)" opacity=".5"/>
+              <path d="M-33 -3V-24a33 33 0 0 1 66 0V-3" stroke="#b3fff1" strokeWidth="11"/>
+              <rect x="-50" y="-8" width="100" height="74" rx="13" fill="url(#rim)" stroke="#cafff9" strokeWidth="1.5"/>
+              <path d="M-5 29a11 11 0 1 1 10 0L8 47H-8Z" fill="#0a3944"/>
+            </g>
           </g>
         </g>
       </g>
