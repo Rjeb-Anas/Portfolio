@@ -21,7 +21,7 @@ npm run dev
 - `src/data/projects.js` regroupe les projets, les liens de démonstration et les dépôts.
 - `src/data/profile.js` contient les liens professionnels et celui du CV.
 - `src/index.css` définit les styles, la navigation mobile et la prise en charge des préférences de mouvement réduit.
-- `public/` contient le CV, les aperçus des projets et un extrait de l’attestation de cours.
+- `public/` contient le CV, les aperçus des projets et l’attestation Cisco complète avec son aperçu et son PDF original.
 
 ## Publication
 
