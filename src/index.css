@@ -124,12 +124,20 @@ h1 span, h2 span { margin-left: .025em }
   font-size: 14px; font-weight: 500;
 }
 .subLink { color: #ced7e4 }
-.cards { display: grid; gap: 22px; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.cards { display: grid; gap: 22px }
+@media (width > 840px) {
+  .cards { grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .project { grid-column: span 2 }
+  .project:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2 }
+  .project:nth-child(3n+1):last-child { grid-column: 3 / span 2 }
+}
 .project { display: flex; flex-direction: column; border: 1px solid #263443; border-radius: 16px; background: #101b29; overflow: hidden; transition: border-color .2s }
 .project:hover { border-color: #437d76 }
 .preview { overflow: hidden; display: block; padding: 8% 7% 0; aspect-ratio: 1.77; position: relative; isolation: isolate }
 .preview:before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff42 1px, transparent 1px); background-size: 16px 16px; opacity: .55; z-index: -1 }
 .fic { background: linear-gradient(120deg,#154048,#247a70) }
+.crypto { background: linear-gradient(120deg,#30397a,#5c76d1) }
+.ssh { background: linear-gradient(120deg,#12404e,#16868b) }
 .stp { background: linear-gradient(120deg,#223756,#345994) }
 .patrimoine { background: linear-gradient(120deg,#614339,#a9794e) }
 .browser { overflow: hidden; border-radius: 8px; border: 1px solid #ffffff80; background: #fff; box-shadow: 0 6px 28px #040c1d56; transition: transform .35s }
