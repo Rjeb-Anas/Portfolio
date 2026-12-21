@@ -488,6 +488,9 @@ h3 {
   aspect-ratio: 1.58;
   border-radius: 14px;
 }
+.net {
+  background: #d8d4fc;
+}
 .crypto {
   background: #c6d2ff;
 }

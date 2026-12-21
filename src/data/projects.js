@@ -1,5 +1,11 @@
 export const selected = [
   {
+    id: "net", title: "L’essentiel des réseaux", field: "Réseaux",
+    description: "Suivre un paquet, calculer un sous-réseau IPv4 ou IPv6 et comprendre les ports avec 24 leçons et 8 ateliers interactifs.",
+    tech: ["TCP/IP", "IPv6", "VLAN"],
+    demo: "https://rjeb-anas.github.io/Reseaux-Essentiels/", repo: "Reseaux-Essentiels",
+  },
+  {
     id: "crypto", title: "Hachage & chiffrement", field: "Cryptographie",
     description: "Vérifier l’intégrité d’un fichier et chiffrer un message dans un cours interactif avec quatre simulations et six exercices corrigés.",
     tech: ["Web Crypto", "SHA-256", "AES-GCM"],

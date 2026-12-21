@@ -2,7 +2,7 @@
 
 [Consulter le portfolio](https://rjeb-anas.github.io/Portfolio/)
 
-Étudiant en licence de cybersécurité à la FST de Fès, je présente ici mes projets, mes compétences et mon parcours. Mes trois présentations interactives portent sur [le hachage et le chiffrement](https://rjeb-anas.github.io/Hachage-Chiffrement/), [SSH et Telnet](https://rjeb-anas.github.io/SSH-Telnet-Protocols/) et [les VLAN et le protocole STP](https://rjeb-anas.github.io/STP-Protocol/). Le site présente aussi mon outil de vérification d’intégrité par SHA-256 et ma plateforme dédiée au patrimoine.
+Étudiant en licence de cybersécurité à la FST de Fès, je présente ici mes projets, mes compétences et mon parcours. Mes quatre cours interactifs portent sur [les bases des réseaux](https://rjeb-anas.github.io/Reseaux-Essentiels/), [le hachage et le chiffrement](https://rjeb-anas.github.io/Hachage-Chiffrement/), [SSH et Telnet](https://rjeb-anas.github.io/SSH-Telnet-Protocols/) et [les VLAN et le protocole STP](https://rjeb-anas.github.io/STP-Protocol/). Le site présente aussi mon outil de vérification d’intégrité par SHA-256 et ma plateforme dédiée au patrimoine.
 
 ## Développement
 
