@@ -12,7 +12,7 @@ function Project({ project }) {
         aria-label={"Ouvrir " + title} tabIndex={-1}>
         <div className="browser">
           <span className="browserTop" aria-hidden="true"><i/><i/><i/></span>
-          <img width="1260" height="800" alt={"Aperçu de " + title}
+          <img width="1260" height="800" loading="lazy" alt={"Aperçu de " + title}
             src={import.meta.env.BASE_URL + "projets/view-" + id + ".png"}/>
         </div>
       </a>

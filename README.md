@@ -6,7 +6,7 @@
 
 ## Développement
 
-Le site utilise React et Vite. Les polices Geist et les illustrations sont servies avec le site.
+Le site utilise React et Vite. Les polices Manrope et IBM Plex Mono sont hébergées avec le site. L’ouverture dessine des courbes animées sur un canevas 2D. Les sculptures de la page d’accueil utilisent Three.js et WebGL 2.
 
 Avec Node.js 22 et npm, depuis la racine du dépôt, lancez les commandes suivantes.
 
@@ -21,7 +21,8 @@ npm run dev
 - `src/data/projects.js` regroupe les projets, les liens de démonstration et les dépôts.
 - `src/data/profile.js` contient les liens professionnels et celui du CV.
 - `src/index.css` définit les styles et la navigation mobile.
-- `src/motion.css` et `src/useMotion.js` gèrent les animations, les interactions au survol et la pause du bouclier hors écran. Le site respecte la préférence système de réduction des animations.
+- `src/motion.css` et `src/useMotion.js` gèrent les animations de la page. L’ouverture peut être passée ou rejouée. Elle est désactivée au chargement si le visiteur a demandé moins de mouvement ou arrive directement sur une section.
+- `src/sculpture.js` construit les trois formes. Le rendu s’arrête hors écran et dans un onglet masqué. Les images `public/form-*.webp` prennent le relais lorsque WebGL 2 est indisponible.
 - `public/` contient le CV, les aperçus des projets et l’attestation Cisco complète avec son aperçu et son PDF original.
 
 ## Publication

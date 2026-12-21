@@ -1,0 +1,317 @@
+@media (max-width: 1100px) {
+  .wrap {
+    width: 90%;
+  }
+  .heroGrid {
+    grid-template-columns: 55% 45%;
+  }
+  .button {
+    padding: 14px 20px;
+  }
+  nav {
+    gap: 24px;
+  }
+  .domains {
+    grid-template-columns: 1fr 1fr;
+  }
+  .projectLinks a {
+    font-size: 13px;
+  }
+  .details {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --nav: 72px;
+  }
+  .navbar {
+    gap: 17px;
+  }
+  .brand img {
+    width: 55px;
+  }
+  .menu {
+    display: flex;
+    order: 3;
+    height: 44px;
+    width: 36px;
+  }
+  .contactLink {
+    margin-left: auto;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  nav {
+    display: none;
+    left: 0;
+    right: 0;
+    translate: none;
+    top: 100%;
+    padding: 18px 6%;
+    background: var(--paper);
+    box-shadow: 0 20px 32px #151c3321;
+  }
+  nav.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  nav a {
+    justify-content: flex-start;
+  }
+  nav:after {
+    display: none;
+  }
+  h1 {
+    font-size: 8.6vw;
+  }
+  .heroGrid {
+    min-height: 550px;
+  }
+  .availability {
+    margin-bottom: 20px;
+  }
+  .role {
+    font-size: 2.42vw;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .button,
+  .button.primary {
+    font-size: 13px;
+    gap: 9px;
+    padding: 13px 15px;
+    min-height: 48px;
+  }
+  #about {
+    max-width: 95%;
+    font-size: 15px;
+  }
+  .cards {
+    gap: 44px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 30px;
+  }
+  .preview {
+    display: flex;
+    align-items: center;
+    padding: 6%;
+    aspect-ratio: auto;
+  }
+  .details {
+    padding: 0;
+  }
+  .educationGrid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .contactGrid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .other {
+    grid-template-columns: 1fr auto;
+    gap: 10px 20px;
+  }
+  .other p {
+    grid-area: 2/1/3/3;
+  }
+}
+@media (max-width: 720px) {
+  .heroGrid {
+    grid-template-columns: 100%;
+    gap: 36px;
+    min-height: 0;
+    padding: 44px 0 56px;
+  }
+  .art {
+    margin: auto;
+    width: min(92%, 405px);
+  }
+  .intro {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+  .availability {
+    font-size: 11px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(50px, 15.7vw, 96px);
+  }
+  .role {
+    font-size: clamp(17px, 4.95vw, 26px);
+    margin: 13px 0 17px;
+  }
+  #about {
+    font-size: 15px;
+    max-width: min(99%, 480px);
+    line-height: 1.72;
+  }
+  .actions {
+    margin-top: 26px;
+    gap: 10px;
+  }
+  .baseLine {
+    height: auto;
+    min-height: 80px;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 25px 0;
+    font-size: 13px;
+  }
+  .social {
+    gap: 15px;
+  }
+  .social span {
+    padding-left: 15px;
+  }
+  .art figcaption {
+    top: 20px;
+  }
+  .sectionHead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .section {
+    padding-block: 64px;
+  }
+  .cards {
+    margin-top: 34px;
+  }
+  .project {
+    display: flex;
+    gap: 0;
+  }
+  .preview {
+    display: block;
+    padding: 9% 7% 0;
+    aspect-ratio: 1.58;
+  }
+  .details {
+    padding-top: 21px;
+  }
+  .details h3 {
+    font-size: 25px;
+  }
+  .details p {
+    margin: 10px 0 16px;
+  }
+  .domains {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin: 34px 0;
+  }
+  .domains article {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 6px 14px;
+  }
+  .domains h3 {
+    margin: 0;
+  }
+  .domains p {
+    grid-column: 2;
+  }
+  .tools {
+    align-items: flex-start;
+    gap: 16px;
+    flex-direction: column;
+  }
+  .educationGrid {
+    margin-top: 38px;
+  }
+  .timeline li {
+    padding-left: 21px;
+  }
+  .other h3 {
+    font-size: 18px;
+  }
+  .footerLine,
+  .footerLine a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 530px) {
+  .wrap {
+    width: 89.5%;
+  }
+  .baseLine {
+    flex-direction: column;
+  }
+  .social {
+    width: 100%;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .social span {
+    padding-left: 12px;
+  }
+  .social a,
+  .social span {
+    gap: 6px;
+  }
+  .social svg {
+    width: 16px;
+  }
+  .button,
+  .button.primary {
+    padding: 13px 14px;
+    gap: 7px;
+  }
+  .actions {
+    width: 100%;
+    justify-content: center;
+  }
+  .contactActions {
+    width: 100%;
+  }
+  .contactActions > div {
+    gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .button,
+  .button.primary {
+    font-size: 12px;
+    gap: 5px;
+    padding: 12px 10px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .contactActions > div a,
+  .projectLinks a,
+  .other span {
+    font-size: 12px;
+  }
+  .other {
+    gap: 8px;
+  }
+  .social {
+    font-size: 12px;
+  }
+  .role {
+    font-size: 4.7vw;
+  }
+  .micro {
+    font-size: 11px;
+  }
+  .course {
+    padding: 20px;
+  }
+  .tags li {
+    font-size: 11px;
+  }
+}

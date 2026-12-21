@@ -1,63 +1,90 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import "./opening.css";
+import { useLayoutEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
 
-function showOpening() {
-  return (!location.hash || location.hash === "#home") &&
-    !window.scrollY &&
-    performance.getEntriesByType("navigation")[0]?.type !== "back_forward" &&
-    window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+// Project a rotating fan of elliptical orbits onto the screen. The wave
+// passes through the rings in sequence before the entire field opens up.
+function draw(canvas) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return () => {};
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  const ratio = Math.min(devicePixelRatio, 1.5, 1920 / Math.max(w, h));
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
+  ctx.scale(ratio, ratio);
+  const start = performance.now(),
+    unit = Math.min(w, h);
+  const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
+  let frame;
+  const tick = (time) => {
+    const t = (time - start) / 1000,
+      exit = Math.max(0, (t - 1.42) * 1.45);
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(0.62 * t + 0.65 * exit);
+    ctx.scale(unit, unit);
+    for (let i = 0; i < 80; i++) {
+      const f = i / 80,
+        a = f * Math.PI * 2;
+      if (i % 8 === 0) {
+        ctx.beginPath();
+        ctx.lineWidth = (0.75 + 0.65 * f) / unit;
+        ctx.strokeStyle = "rgba(204,232,255," + (0.26 + 0.59 * f) + ")";
+      }
+      const k = ease((t - f * 0.46) * 1.24);
+      if (k <= 0) {
+        ctx.stroke();
+        break;
+      }
+      const r =
+        (0.39 + 0.075 * Math.sin(a * 3 - 4 * t) + 0.055 * Math.cos(2 * a + 3 * t)) * k +
+        exit * exit * (1.1 + f);
+      const cx = 0.35 * r * Math.cos(a),
+        cy = 0.35 * r * Math.sin(a);
+      const angle = a + Math.sin(3 * t) * 0.55;
+      ctx.moveTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+      ctx.ellipse(cx, cy, r, r * (0.61 + 0.08 * Math.cos(2 * a + t)), angle, 0, Math.PI * 2 * k);
+      if (i % 8 === 7) ctx.stroke();
+    }
+    ctx.restore();
+    if (t < 2.4) frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(frame);
 }
 
-export default function Opening() {
-  const [visible, setVisible] = useState(showOpening);
-  const [leaving, setLeaving] = useState(false);
-  const mark = useRef(null);
-
+export default function Opening({ finish }) {
+  const canvas = useRef(null);
   useLayoutEffect(() => {
-    if (!visible) return;
-
-    // Le monogramme rejoint l’emplacement exact du logo, y compris sur mobile.
-    const target = document.querySelector(".brand img").getBoundingClientRect();
-    const start = mark.current.getBoundingClientRect();
-    const logo = mark.current.style;
-    logo.setProperty("--dx", target.x + target.width / 2 - start.x - start.width / 2 + "px");
-    logo.setProperty("--dy", target.y + target.height / 2 - start.y - start.height / 2 + "px");
-    logo.setProperty("--ratio", target.width / start.width);
-
-    const finish = () => setVisible(false);
-    const events = new AbortController();
-    const options = { signal: events.signal, passive: true };
-    for (const event of ["wheel", "scroll", "pointerdown", "keydown", "focusin", "hashchange", "resize"]) {
-      window.addEventListener(event, finish, options);
+    const stop = draw(canvas.current);
+    const controller = new AbortController();
+    const { signal } = controller;
+    for (const event of ["wheel", "keydown", "touchmove", "scroll", "resize"]) {
+      window.addEventListener(event, finish, { passive: true, signal });
     }
-    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", finish, options);
-    // Filet de sécurité si le navigateur interrompt l’animation.
-    const timer = window.setTimeout(finish, 2600);
+    matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", finish, { signal });
+    const timer = setTimeout(finish, 2680);
     return () => {
-      events.abort();
-      window.clearTimeout(timer);
+      stop();
+      controller.abort();
+      clearTimeout(timer);
     };
-  }, [visible]);
-
-  if (!visible) return null;
-
+  }, [finish]);
   return (
-    <div className={leaving ? "opening leaving" : "opening"} aria-hidden="true">
-      <div className="curtain">
-        <svg className="orbit" viewBox="-180 -180 360 360" fill="none" stroke="currentColor">
-          <circle r="149" strokeDasharray="1 6.8" strokeWidth="4" opacity=".38"/>
-          <circle r="131" opacity=".17"/>
-          <circle className="arcs" r="131" pathLength="100" strokeDasharray="18 7"/>
-          <circle className="innerRing" r="111" pathLength="100" strokeDasharray="2 31.333" strokeWidth="2"/>
-          <path d="M-172 0h43m258 0h43M0-172v43M0 129v43" strokeOpacity=".55"/>
-        </svg>
+    <div className="opening">
+      <div className="blinds" aria-hidden="true">
+        {Array.from({ length: 9 }, (_, i) => (
+          <i key={i} style={{ "--i": i }} />
+        ))}
       </div>
-      <svg className="monogram" ref={mark} viewBox="0 0 48 40"
-        onAnimationStart={event => { if (event.target === mark.current) setLeaving(true); }}
-        onAnimationEnd={event => { if (event.target === mark.current) setVisible(false); }}>
-        <path pathLength="1" d="M0 35 16 5h7l3 30h-7l-.6-7h-7L8 35zm14.3-13H18l-.6-7z"/>
-        <path pathLength="1" d="M26 5h11c13 0 12 15 2 18l6 12h-8l-6-13 .8-5h4c5 0 6-6 1-6H27z"/>
-      </svg>
+      <canvas ref={canvas} aria-hidden="true" />
+      <div className="signature" aria-hidden="true">
+        <img src={import.meta.env.BASE_URL + "favicon.svg"} alt="" />
+      </div>
+      <button onClick={finish}>
+        Passer <ArrowRight size={17} />
+      </button>
     </div>
   );
 }

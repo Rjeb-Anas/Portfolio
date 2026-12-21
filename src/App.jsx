@@ -1,3 +1,4 @@
+import { useCallback, useState } from "react";
 import Navbar from "./components/Navbar";
 import Opening from "./components/Opening";
 import Hero from "./components/Hero";
@@ -10,19 +11,29 @@ import useMotion from "./useMotion";
 
 export default function App() {
   useMotion();
+  const [opening, setOpening] = useState(
+    () =>
+      (!location.hash || location.hash === "#home") &&
+      !window.scrollY &&
+      performance.getEntriesByType("navigation")[0]?.type !== "back_forward" &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const finish = useCallback(() => setOpening(false), []);
   return (
-    <>
-      <a className="skip" href="#projects">Aller aux projets</a>
-      <Opening />
+    <div className={opening ? "entering" : ""}>
+      <a className="skip" href="#projects">
+        Aller aux projets
+      </a>
+      {opening && <Opening finish={finish} />}
       <Navbar />
       <main>
-        <Hero />
+        <Hero replay={() => setOpening(true)} />
         <Projects />
         <Skills />
         <Education />
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

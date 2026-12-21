@@ -60,8 +60,7 @@ export default function Navbar() {
     }}>
       <div className="wrap navbar">
         <a className="brand" href="#home" onClick={() => setOpen(false)}>
-          <img src={import.meta.env.BASE_URL + "favicon.svg"} width="39" height="34" alt="" />
-          Anass Rjeb
+          <img src={import.meta.env.BASE_URL + "favicon.svg"} width="64" height="40" alt="Anass Rjeb — Accueil" />
         </a>
         <button className="menu" ref={toggle} aria-expanded={open} aria-controls="nav"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setOpen(!open)}>

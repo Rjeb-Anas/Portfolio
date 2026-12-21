@@ -42,7 +42,7 @@ export default function Education() {
                 <strong id="courseTitle">Cisco Networking Academy</strong>
                 <button aria-label="Fermer" onClick={()=>popup.current.close()}><X size={20}/></button>
               </div>
-              <img src={certificate + ".png"} alt="Attestation de fin de cours Introduction to Cybersecurity délivrée à Anass Rjeb le 17 décembre 2026 par Cisco Networking Academy, avec le QR code de vérification."/>
+              <img loading="lazy" src={certificate + ".png"} alt="Attestation de fin de cours Introduction to Cybersecurity délivrée à Anass Rjeb le 17 décembre 2026 par Cisco Networking Academy, avec le QR code de vérification."/>
               <div className="certificateLinks">
                 <a href={certificate + ".pdf"} target="_blank" rel="noopener noreferrer">Ouvrir le PDF <ExternalLink size={15}/></a>
                 <a href={certificate + ".pdf"} download>Télécharger <Download size={15}/></a>
