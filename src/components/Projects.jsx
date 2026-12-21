@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { selected, others } from "../data/projects";
+import { selected, others, presentations } from "../data/projects";
 import { github } from "../data/profile";
 
-function Project({ project }) {
+function Project({ project, presentation = false }) {
   const { id, title, field, description, demo, tech, repo } = project;
+  const Heading = presentation ? "h4" : "h3";
+  const action = presentation ? "Voir le cours" : "Voir le projet";
   return (
     <article className="project">
       <a className={"preview " + id} href={demo} target="_blank" rel="noopener noreferrer"
@@ -18,12 +20,12 @@ function Project({ project }) {
       </a>
       <div className="details">
         <span className="micro">{field}</span>
-        <h3>{title}</h3>
+        <Heading>{title}</Heading>
         <p>{description}</p>
         <ul className="tags">{tech.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <div className="projectLinks">
-          <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={"Voir le projet " + title}>
-            Voir le projet <ArrowUpRight size={16}/>
+          <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={action + " " + title}>
+            {action} <ArrowUpRight size={16}/>
           </a>
           <a href={github + "/" + repo} target="_blank" rel="noopener noreferrer" aria-label={"Code source de " + title}>
             <FaGithub size={17}/> Code source
@@ -62,6 +64,12 @@ export default function Projects() {
             ))}
           </div>
         </div>
+        <section id="presentations" aria-labelledby="presentations-title">
+          <h3 id="presentations-title">Présentations interactives<span>.</span></h3>
+          <div className="cards">
+            {presentations.map(item => <Project key={item.id} project={item} presentation/>)}
+          </div>
+        </section>
       </div>
     </section>
   );

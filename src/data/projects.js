@@ -1,4 +1,4 @@
-export const selected = [
+export const presentations = [
   {
     id: "net", title: "L’essentiel des réseaux", field: "Réseaux",
     description: "Suivre un paquet, calculer un sous-réseau IPv4 ou IPv6 et comprendre les ports avec 24 leçons et 8 ateliers interactifs.",
@@ -23,6 +23,9 @@ export const selected = [
     tech: ["JavaScript", "VLAN", "STP"],
     demo: "https://rjeb-anas.github.io/STP-Protocol/", repo: "STP-Protocol",
   },
+];
+
+export const selected = [
   {
     id: "fic", title: "File Integrity Checker", field: "Cybersécurité",
     description: "Comparer deux fichiers et repérer une modification, même d’un seul octet, grâce à leurs empreintes SHA-256.",

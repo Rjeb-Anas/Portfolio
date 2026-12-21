@@ -33,6 +33,7 @@ body,
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
@@ -243,6 +244,7 @@ h1 {
 }
 h1 span,
 h2 span,
+#presentations-title span,
 .role span,
 .micro {
   color: var(--blue);
@@ -462,18 +464,36 @@ h3 {
   gap: 60px 2vw;
   margin-top: 54px;
 }
-@media (width>900px) {
+#presentations {
+  margin-top: clamp(50px, 5vw, 80px);
+  border-top: 1px solid #ccd0d9;
+  padding-top: clamp(38px, 4vw, 64px);
+}
+#presentations-title {
+  font-size: clamp(32px, 3.2vw, 50px);
+  letter-spacing: -.06em;
+  line-height: 1.1;
+  font-weight: 700;
+}
+#presentations .cards {
+  margin-top: 34px;
+}
+@media (width > 900px) {
   .cards {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .project {
-    grid-column: span 2;
+}
+@media (width >= 1240px) {
+  #presentations .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6vw;
   }
-  .project:nth-child(3n + 1):nth-last-child(2) {
-    grid-column: 2 / span 2;
+  #presentations .projectLinks a {
+    font-size: 13px;
+    gap: 6px;
   }
-  .project:nth-child(3n + 1):last-child {
-    grid-column: 3 / span 2;
+  #presentations .tags li {
+    padding-inline: 7px;
   }
 }
 .project {
@@ -535,8 +555,14 @@ h3 {
   flex: 1;
   padding: 24px 2px 0;
 }
-.details h3 {
+.details h3, .details h4 {
   margin-top: 7px;
+}
+.details h4 {
+  font-size: clamp(20px, 1.5vw, 24px);
+  line-height: 1.24;
+  letter-spacing: -.045em;
+  font-weight: 720;
 }
 .details p,
 .domains p,

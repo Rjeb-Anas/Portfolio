@@ -202,7 +202,7 @@
   .details {
     padding-top: 21px;
   }
-  .details h3 {
+  .details h3, .details h4 {
     font-size: 25px;
   }
   .details p {

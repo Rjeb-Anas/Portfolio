@@ -1,6 +1,11 @@
 import { useLayoutEffect } from "react";
 export default function useMotion() {
   useLayoutEffect(() => {
+    // Les ancres peuvent être demandées avant que React ait monté les sections.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && !window.scrollY && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+      target.scrollIntoView({ behavior: "instant" });
+    }
     if (!window.IntersectionObserver) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries)
