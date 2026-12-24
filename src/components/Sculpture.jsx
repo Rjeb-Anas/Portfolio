@@ -20,22 +20,18 @@ export default function Sculpture() {
       if (active) setStatus("static");
     }
     pref.addEventListener("change", change);
-    // Show the pre-rendered first frame while the opening runs. Creating a
-    // graphics context or compiling shaders here would interrupt its timing.
-    const load = () =>
-      import("../sculpture")
-        .then(({ mount }) => {
-          if (!active) return;
-          const node = canvas.current;
-          if (!node.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" }))
-            return failed();
-          api.current = mount(node, 0, failed);
-          setStatus("ready");
-        })
-        .catch(failed);
-    const timer = setTimeout(load, document.querySelector(".opening") ? 2750 : 0);
+    import("../sculpture")
+      .then(({ mount }) => {
+        if (!active) return;
+        const node = canvas.current;
+        if (!node.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" }))
+          return failed();
+        api.current = mount(node, 0, failed);
+        setStatus("ready");
+      })
+      .catch(failed);
+
     return () => {
-      clearTimeout(timer);
       active = false;
       api.current?.destroy();
       api.current = null;
@@ -53,10 +49,6 @@ export default function Sculpture() {
   return (
     <figure className="art" aria-label="Sculptures numériques">
       <div className="studio">
-        <i />
-        <i />
-        <i />
-        <i />
         {status !== "ready" && <img alt="" src={import.meta.env.BASE_URL + "form-" + index + ".webp"} />}
         <canvas
           ref={canvas}
@@ -70,7 +62,7 @@ export default function Sculpture() {
           <ArrowLeft size={17} />
         </button>
         <span aria-live="polite">
-          <span className="sr">{labels[index]} </span>0{index + 1} <b>/</b> 03
+          <span className="shapeName">{labels[index]} </span>0{index + 1} <b>/</b> 03
         </span>
         <button aria-label="Sculpture suivante" onClick={() => setIndex((index + 1) % 3)}>
           <ArrowRight size={17} />

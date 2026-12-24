@@ -1,22 +1,23 @@
 import { useLayoutEffect } from "react";
+
 export default function useMotion() {
   useLayoutEffect(() => {
-    // Les ancres peuvent être demandées avant que React ait monté les sections.
+    // Au premier chargement, l’ancre peut précéder le montage de React.
     const target = document.getElementById(window.location.hash.slice(1));
-    if (target && !window.scrollY && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+    if (target && !window.scrollY && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
       target.scrollIntoView({ behavior: "instant" });
     }
-    if (!window.IntersectionObserver) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries)
+    if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
         if (entry.isIntersecting) {
           entry.target.classList.add("revealed");
           observer.unobserve(entry.target);
         }
+      }
     });
-    document
-      .querySelectorAll(".sectionHead,.project,.domains article,.timeline li,.course,.contactGrid")
-      .forEach((node) => observer.observe(node));
+    document.querySelectorAll(".project,.domains article,.timeline li,.course,.contactGrid")
+      .forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, []);
 }

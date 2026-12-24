@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
+import Brand from "./Brand";
+import Theme from "./Theme";
+
 const links = [
   ["home", "Accueil"], ["projects", "Projets"],
   ["skills", "Compétences"], ["education", "Parcours"],
@@ -10,73 +13,76 @@ export default function Navbar() {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
-  const navigation = useRef(null);
-  const progress = useRef(null);
+  const header = useRef(null);
 
   useEffect(() => {
-    const sections = links.map(([id]) => document.getElementById(id));
+    const sections = [...links.map(([id]) => id), "contact"].map(id => document.getElementById(id));
     const update = () => {
-      const current = sections.findLast(section => section.getBoundingClientRect().top <= 140);
-      setActive(current?.id || "home");
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
-      progress.current.style.transform = `scaleX(${ratio})`;
-    };
-    const escape = event => {
-      if (event.key === "Escape" && open) {
-        setOpen(false);
-        toggle.current.focus();
-      }
+      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const limit = header.current.offsetHeight + 64;
+      const current = sections.filter(section => section.getBoundingClientRect().top <= limit).pop();
+      setActive(end ? "contact" : current?.id || "home");
     };
     update();
     const resize = new ResizeObserver(update);
     resize.observe(document.body);
     window.addEventListener("resize", update);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("keydown", escape);
     return () => {
       resize.disconnect();
       window.removeEventListener("resize", update);
       window.removeEventListener("scroll", update);
-      window.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const escape = event => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current.focus();
+      }
+    };
+    const outside = event => {
+      if (!header.current.contains(event.target)) close();
+    };
+    const mobile = matchMedia("(max-width: 900px)");
+    mobile.addEventListener("change", close);
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      mobile.removeEventListener("change", close);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
     };
   }, [open]);
 
-  useEffect(() => {
-    const nav = navigation.current;
-    const link = nav.querySelector("[aria-current]");
-    const align = () => {
-      nav.style.setProperty("--indicator", `${link.offsetLeft + link.offsetWidth / 2}px`);
-    };
-    const resize = new ResizeObserver(align);
-    resize.observe(nav);
-    align();
-    return () => resize.disconnect();
-  }, [active]);
-
+  const close = () => setOpen(false);
   return (
-    <header className="top" onBlur={event => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-    }}>
+    <header className="top" ref={header}>
       <div className="wrap navbar">
-        <a className="brand" href="#home" onClick={() => setOpen(false)}>
-          <img src={import.meta.env.BASE_URL + "favicon.svg"} width="64" height="40" alt="Anass Rjeb — Accueil" />
+        <a className="brand" aria-label="Anass Rjeb — Accueil" href="#home" onClick={close}>
+          <Brand />
         </a>
         <button className="menu" ref={toggle} aria-expanded={open} aria-controls="nav"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"} onClick={() => setOpen(!open)}>
           {open ? <X/> : <Menu/>}
         </button>
-        <nav ref={navigation} className={open ? "open" : ""} id="nav" aria-label="Navigation principale">
+        <nav className={open ? "open" : ""} id="nav" aria-label="Navigation principale">
           {links.map(([id,label]) => (
-            <a key={id} href={"#" + id} onClick={() => setOpen(false)}
+            <a key={id} href={"#" + id} onClick={close}
               aria-current={active === id ? "location" : undefined}>{label}</a>
           ))}
         </nav>
-        <a className="contactLink" href="#contact" onClick={() => setOpen(false)}>
+        <Theme />
+        <a className="contactLink" href="#contact" onClick={close}
+          aria-current={active === "contact" ? "location" : undefined}>
           Me contacter <ArrowUpRight size={17}/>
         </a>
       </div>
-      <div ref={progress} className="readingProgress" aria-hidden="true"/>
     </header>
   );
 }

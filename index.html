@@ -3,13 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fafaf9" />
-    <meta name="description" content="Anass Rjeb, étudiant en licence de cybersécurité à la FST de Fès. Projets en sécurité informatique, réseaux et développement web, parcours et contact." />
+    <meta name="theme-color" content="#f9f8f4" />
+    <meta name="description" content="Anass Rjeb, étudiant en licence de cybersécurité à la FST de Fès. Découvrez mes projets web et mes cours interactifs sur les réseaux et la sécurité informatique." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Anass Rjeb — Cybersécurité et développement web" />
+    <meta property="og:description" content="Projets, simulations de réseaux et parcours d’un étudiant en cybersécurité à la FST de Fès." />
+    <meta property="og:image" content="https://rjeb-anas.github.io/Portfolio/apercu.jpg" />
+    <meta property="og:image:alt" content="Anass Rjeb — Cybersécurité et développement web" />
+    <meta property="og:url" content="https://rjeb-anas.github.io/Portfolio/" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("ar-theme"); } catch {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.background = theme === "dark" ? "#131416" : "#f9f8f4";
+      })();
+    </script>
     <title>Anass Rjeb — Cybersécurité &amp; développement web</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Activez JavaScript pour découvrir mon portfolio ou <a href="./CV_Anass_Rjeb.pdf">téléchargez mon CV</a>.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

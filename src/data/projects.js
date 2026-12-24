@@ -28,13 +28,13 @@ export const presentations = [
 export const selected = [
   {
     id: "fic", title: "File Integrity Checker", field: "Cybersécurité",
-    description: "Comparer deux fichiers et repérer une modification, même d’un seul octet, grâce à leurs empreintes SHA-256.",
+    description: "Cet outil compare les empreintes SHA-256 de deux fichiers et signale toute différence, même si un seul octet a changé.",
     tech: ["PHP", "JavaScript", "SHA-256"],
     demo: "https://fic.ct.ws/", repo: "FIC",
   },
   {
     id: "patrimoine", title: "Patrimoine", field: "Développement web",
-    description: "Explorer un catalogue de monuments historiques par ville, pays ou catégorie et consulter les fiches illustrées de chaque lieu.",
+    description: "Ce catalogue permet de filtrer les monuments par ville, pays ou catégorie, puis de consulter la fiche illustrée de chaque lieu.",
     tech: ["PHP", "MySQL", "JavaScript"],
     demo: "https://patrimoine.ct.ws/", repo: "Patrimoine",
   },

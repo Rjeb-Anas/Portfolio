@@ -1,198 +1,121 @@
-.opening {
+.opening, .curtain {
   position: fixed;
-  z-index: 100;
   inset: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+.opening {
+  background: var(--accent);
+  animation: wipe .58s cubic-bezier(.76,0,.23,1) 1.51s both;
+}
+.curtain {
   display: grid;
   place-items: center;
-  color: white;
-  isolation: isolate;
-  animation: out 2.68s forwards;
+  color: #f9f8f4;
+  background: #141517;
+  animation: wipe .57s cubic-bezier(.76,0,.23,1) 1.4s both;
 }
-.blinds,
-.opening canvas {
+[data-theme="dark"] .curtain { background: #0b0c0d; }
+.orbits {
+  width: min(100vw, 93svh, 780px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  animation: recede .49s ease-in 1.26s both;
+}
+.orbits > svg {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
+  stroke: #fff5;
+  stroke-width: .65;
+  animation: revolve 1.82s cubic-bezier(.22,.72,.2,1) both;
 }
-.blinds {
-  display: flex;
+.orbits ellipse {
+  animation: spread 1.25s cubic-bezier(.18,.75,.14,1) both;
 }
-.blinds i {
-  flex: 1;
-  margin-inline: -1px;
-  background: #143df5;
-  transform-origin: top;
-  animation: lift 0.72s cubic-bezier(0.7, 0, 0.18, 1) calc(1.68s + 0.034s * var(--i)) both;
+.orbits .rim { stroke-width: 1.8; stroke: #fffc; }
+.orbits .tracer {
+  stroke: #ff6426;
+  stroke-width: 1.5;
+  transform: rotate(-90deg);
+  stroke-dasharray: 1;
+  animation: trace 1.28s cubic-bezier(.52,.05,.18,1) both;
 }
-.opening canvas {
-  animation: dissolve 0.4s ease 1.74s forwards;
+.satellite {
+  fill: #ff6426;
+  stroke: none;
+  animation: circuit 1.28s cubic-bezier(.52,.05,.18,1) both;
 }
-.signature {
-  width: clamp(100px, 17vmin, 230px);
-  position: relative;
-  animation: signature 2.05s cubic-bezier(0.16, 0.75, 0.18, 1) both;
+.signature { text-align: center; position: absolute; width: 24%; }
+.signature svg { width: 100%; display: block; overflow: visible; }
+.signature path {
+  stroke: #f9f8f4;
+  stroke-width: .55;
+  stroke-dasharray: 1;
+  fill: #f9f8f4;
+  animation: draw 1.1s ease-in-out both;
 }
-.signature img {
-  width: 100%;
-  filter: brightness(0) invert(1);
+.signature circle {
+  transform-origin: 92px 48px;
+  animation: stamp .44s cubic-bezier(.2,1.7,.38,1) .72s both;
+}
+.signature span {
+  display: block;
+  margin-top: 12%;
+  font: 500 clamp(10px, 1.5vmin, 14px) Plex, monospace;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: rise .54s .58s backwards;
 }
 .opening button {
   position: absolute;
-  right: 6%;
-  bottom: 6%;
+  right: 6vw;
+  bottom: 6svh;
   font-size: 14px;
-  border: 1px solid #ffffff85;
-  border-radius: 60px;
   padding: 10px 20px;
-  animation: dissolve 0.24s 1.7s forwards;
-}
-.opening button:hover {
+  border-radius: 28px;
+  border: 1px solid #ffffff70;
   color: white;
-  background: #ffffff18;
 }
-@keyframes signature {
-  0%,
-  12% {
-    clip-path: inset(100% -10% 0);
-    translate: 0 32%;
-    opacity: 0;
-  }
-  39%,
-  79% {
-    clip-path: inset(0 -10% 0);
-    translate: 0 0;
-    opacity: 1;
-    scale: 1;
-    filter: blur(0);
-  }
-  100% {
-    scale: 1.5;
-    opacity: 0;
-    filter: blur(12px);
-  }
+.opening button:hover { background: #ffffff19; }
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes circuit { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes draw {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; }
+  62% { fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
 }
-@keyframes lift {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(0);
-  }
-}
-@keyframes dissolve {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes out {
-  0%,
-  68% {
-    pointer-events: auto;
-  }
-  69%,
-  100% {
-    pointer-events: none;
-  }
-}
+@keyframes stamp { from { transform: scale(0); } }
+@keyframes spread { from { ry: 0; opacity: 0; } to { ry: 107px; opacity: 1; } }
+@keyframes revolve { from { transform: scale(.7) rotate(-150deg); opacity: 0; } }
+@keyframes recede { to { opacity: 0; transform: scale(1.14); } }
+@keyframes wipe { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes rise { from { opacity: 0; translate: 0 16px; } }
 @media (prefers-reduced-motion: no-preference) {
   :root {
     scroll-behavior: smooth;
-    --ease: cubic-bezier(0.2, 0.7, 0.18, 1);
+    --ease: cubic-bezier(.2,.7,.18,1);
   }
-  a,
-  button,
-  .art button,
-  .browser,
-  nav:after,
-  .othersToggle svg,
-  .projectLinks svg,
-  .baseLine svg {
-    transition:
-      color 0.24s,
-      background-color 0.24s,
-      border-color 0.24s,
-      left 0.42s var(--ease),
-      transform 0.5s var(--ease);
+  a, button, .browser, .othersToggle svg, .projectLinks svg, .social svg, .contactLink svg {
+    transition: color .2s, background-color .2s, border-color .2s,
+      transform .38s var(--ease), box-shadow .28s;
   }
-  .project:is(:hover, :focus-within) .browser {
-    transform: translateY(-5%) scale(1.035);
+  .preview:is(:hover,:focus-visible) .browser { transform: translateY(-3%) scale(1.03); }
+  .projectLinks a:first-child:hover svg, .social a:hover svg:last-child,
+  .contactLink:hover svg { transform: translate(2px, -2px); }
+  .button:hover, .contactLink:hover { transform: translateY(-2px); }
+  .revealed { animation: rise .5s var(--ease) backwards; }
+  .entering .intro, .entering .heroArt { animation: rise .55s var(--ease) 1.58s backwards; }
+  .route path {
+    stroke-dasharray: 1;
+    animation: trace .85s var(--ease) calc(.12s + var(--i) * .09s) backwards;
   }
-  .projectLinks a:first-child:hover svg {
-    transform: translate(2px, -2px);
-  }
-  .baseLine button:hover svg {
-    transform: rotate(-70deg);
-  }
-  .button:hover,
-  .contactLink:hover {
-    transform: translateY(-2px);
-  }
-  #more {
-    transition:
-      grid-template-rows 0.45s var(--ease),
-      visibility 0.45s,
-      margin-top 0.45s;
-  }
-  .revealed {
-    animation: rise 0.8s var(--ease) backwards;
-  }
-  .entering .intro > *,
-  .entering .top,
-  .entering .baseLine {
-    animation: rise 0.67s var(--ease) 1.92s backwards;
-  }
-  .entering .intro h1 {
-    animation: headline 0.75s var(--ease) 1.94s backwards;
-  }
-  .entering .role {
-    animation-delay: 2.02s;
-  }
-  .entering #about {
-    animation-delay: 2.08s;
-  }
-  .entering .actions,
-  .entering .baseLine {
-    animation-delay: 2.14s;
-  }
-  .entering .art {
-    animation: arrive 0.61s var(--ease) 2.07s backwards;
-  }
-  .availability i {
-    animation: signal 3.6s ease 3 0.2s;
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      translate: 0 25px;
-    }
-  }
-  @keyframes headline {
-    from {
-      opacity: 0;
-      translate: 0 34px;
-      clip-path: inset(0 -5% 100% -5%);
-    }
-    to {
-      clip-path: inset(0 -5% -16% -5%);
-    }
-  }
-  @keyframes arrive {
-    from {
-      opacity: 0;
-      scale: 0.76;
-      rotate: -14deg;
-    }
-  }
-  @keyframes signal {
-    0%,
-    55%,
-    100% {
-      box-shadow: 0 0 0 5px #0aaf6a16;
-    }
-    30% {
-      box-shadow: 0 0 0 10px #0aaf6a05;
-    }
-  }
+  .route circle { animation: appear .22s calc(.79s + var(--i) * .09s) backwards; }
+  .signal { animation: ping 1.48s ease-out 3; transform-origin: center; }
+  .entering .globe * { animation-play-state: paused; }
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes ping { from { transform: scale(.48); opacity: .55; } to { transform: scale(1.65); opacity: 0; } }
 }

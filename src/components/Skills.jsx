@@ -1,10 +1,10 @@
-import { ShieldCheck, Network, CodeXml, Database } from "lucide-react";
+import { ShieldCheck, Network, CodeXml, Database, ArrowUpRight } from "lucide-react";
 
 const domains = [
-  [ShieldCheck, "Cybersécurité", "Vérification d’intégrité, cryptologie, protection des données et vulnérabilités web (XSS)."],
-  [Network, "Réseaux", "Adressage IPv4, sous-réseaux, TCP/IP, VLAN et Spanning Tree Protocol (STP)."],
-  [CodeXml, "Programmation", "PHP, JavaScript, C et C++. Interfaces web en HTML, CSS, React et Tailwind CSS."],
-  [Database, "Données et systèmes", "Modélisation de bases de données, requêtes SQL sous MySQL et administration Linux et Windows."],
+  [ShieldCheck, "Cybersécurité", "Vérification d’intégrité, chiffrement, protection des données et étude des failles XSS.", "fic", "File Integrity Checker"],
+  [Network, "Réseaux", "Adressage IPv4 et IPv6, calcul de sous-réseaux, TCP/IP, VLAN et protocole STP.", "stp", "Simulateur VLAN & STP"],
+  [CodeXml, "Programmation", "PHP, JavaScript, C et C++. Interfaces web en HTML, CSS, React et Tailwind CSS.", "ssh", "Cours SSH & Telnet"],
+  [Database, "Données et systèmes", "Modélisation de bases de données, requêtes SQL avec MySQL et administration Linux et Windows.", "patrimoine", "Patrimoine"],
 ];
 
 export default function Skills() {
@@ -13,10 +13,12 @@ export default function Skills() {
       <div className="wrap">
         <h2>Compétences<span>.</span></h2>
         <div className="domains">
-          {domains.map(([Icon, title, text]) => (
+          {domains.map(([Icon, title, text, id, project]) => (
             <article key={title}>
-              <Icon size={25} strokeWidth={1.7} aria-hidden="true"/>
-              <h3>{title}</h3><p>{text}</p>
+              <Icon size={27} strokeWidth={1.6} aria-hidden="true"/>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a href={"#projet-" + id}>{project} <ArrowUpRight size={15}/></a>
             </article>
           ))}
         </div>
