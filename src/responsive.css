@@ -45,7 +45,6 @@
   #about { max-width: 95%; font-size: 15px; margin-top: 15px; }
   .availability {font-size:11px;}
   .globe { width: 133%; }
-  .educationGrid { grid-template-columns: 1fr; gap: 44px; }
   .other { grid-template-columns: 1fr auto; gap: 10px 20px; }
   .other p { grid-area: 2/1/3/3; }
   .contactGrid { flex-direction: column; align-items: flex-start; gap: 30px; }
@@ -74,8 +73,6 @@
   .details p { margin: 9px 0 16px; }
   .projectLinks { margin-top: 20px; padding-top: 10px; }
   .othersToggle { margin-top: 32px; }
-  .educationGrid { margin-top: 38px; }
-  .timeline li { padding-left: 21px; }
   .other h3 { font-size: 18px; }
   .footerLine, .footerLine a { font-size: 13px; }
   .footerLine { flex-wrap: wrap; gap: 10px; }
@@ -108,7 +105,6 @@
   .contactActions > div a, .projectLinks a, .other span, .certificateLinks a { font-size: 12px; }
   .other { gap: 8px; }
   .micro, .tags li { font-size: 11px; }
-  .course { padding: 20px; }
   .art figcaption { gap: 9px; }
   .footerLine, .footerLine a { font-size: 12px; }
 }

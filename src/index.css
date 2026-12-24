@@ -150,7 +150,7 @@ nav [aria-current]::before {
   padding-block: 42px;
 }
 .intro { position: relative; z-index: 1; }
-.actions, .social, .location, .experiments, .timeline li div, .courseHead, .availability {
+.actions, .social, .location, .experiments, .availability {
   display: flex;
   align-items: center;
 }
@@ -251,7 +251,7 @@ h3 { font-size: clamp(22px, 1.95vw, 30px); line-height: 1.22; }
 }
 #projects, #education { background: var(--panel); }
 #projects { padding-top: clamp(54px, 4.45vw, 76px); }
-.subLink, .projectLinks a, .other span, .course button, .course a,
+.subLink, .projectLinks a, .other span, .certificateLinks a,
 .contactActions > div a, .footerLine a, .domains a {
   font-size: 14px;
   font-weight: 660;
@@ -341,8 +341,8 @@ h3 { font-size: clamp(22px, 1.95vw, 30px); line-height: 1.22; }
   flex-wrap: wrap;
 }
 .projectLinks a, .domains a, .contactActions > div a, .certificateLinks a { padding-block: 8px; }
-.projectLinks a:first-child, .other span, .course button, .course a, .domains a { color: var(--link); }
-.projectLinks a:first-child:hover, .course button:hover, .course a:hover, .domains a:hover { color: var(--ink); }
+.projectLinks a:first-child, .other span, .certificateLinks a, .domains a { color: var(--link); }
+.projectLinks a:first-child:hover, .certificateLinks a:hover, .domains a:hover { color: var(--ink); }
 .othersToggle {
   display: flex;
   margin: 43px auto 0;

@@ -1,55 +1,93 @@
 import { useRef } from "react";
-import { Award, Download, ExternalLink, Maximize2, X } from "lucide-react";
+import {
+  Atom, Award, Cpu, Download, ExternalLink, Maximize2, ShieldCheck, X,
+} from "lucide-react";
+import { SiCisco } from "react-icons/si";
+import { cv } from "../data/profile";
 
+const faculty = "Faculté des sciences et techniques de Fès";
 const studies = [
-  ["2026 – 2027", "Licence en cybersécurité", "Faculté des sciences et techniques de Fès", "En cours"],
-  ["2024 – 2026", "DEUST en génie informatique", "Faculté des sciences et techniques de Fès", "Mention bien"],
-  ["2023 – 2024", "Baccalauréat en sciences physiques", "Lycée Mazarin", "Mention bien"],
+  { start: 2023, end: 2024, degree: "Baccalauréat", field: "sciences physiques", school: "Lycée Mazarin", icon: Atom, grade: "Mention bien" },
+  { start: 2024, end: 2026, degree: "DEUST", field: "génie informatique", school: faculty, icon: Cpu, grade: "Mention bien" },
+  { start: 2026, end: 2027, degree: "Licence", field: "cybersécurité", school: faculty, icon: ShieldCheck, current: true },
 ];
 
-export default function Education() {
+const certificate = import.meta.env.BASE_URL + "Cisco-Introduction-to-Cybersecurity";
+
+function Certificate() {
   const popup = useRef(null);
-  const certificate = import.meta.env.BASE_URL + "Cisco-Introduction-to-Cybersecurity";
+  const open = () => popup.current.showModal();
   return (
-    <section id="education" className="section">
-      <div className="wrap">
-        <h2>Parcours<span>.</span></h2>
-        <div className="educationGrid">
-          <ol className="timeline" aria-label="Formation">
-            {studies.map(([years, title, school, grade]) => (
-              <li key={years}>
-                <div><span className="micro">{years}</span><span>{grade}</span></div>
-                <h3>{title}</h3>
-                <p>{school}</p>
-              </li>
-            ))}
-          </ol>
-          <article className="course" id="certification">
-            <div className="courseHead">
-              <Award size={26}/><span className="micro">Attestation de fin de cours</span>
-            </div>
-            <h3 lang="en">Introduction to Cybersecurity</h3>
-            <p className="issuer">Cisco Networking Academy</p>
-            <time dateTime="2026-12-17">17 décembre 2026</time>
-            <p>Identification des menaces et des vulnérabilités courantes, protection des données personnelles et sécurité des organisations.</p>
-            <button onClick={()=>popup.current.showModal()} aria-haspopup="dialog">
-              Voir l’attestation complète <Maximize2 size={15}/>
-            </button>
-            <dialog ref={popup} aria-labelledby="courseTitle" onClick={event=>{
-              if (event.target === popup.current) popup.current.close();
-            }}>
-              <div className="dialogHead">
-                <strong id="courseTitle">Cisco Networking Academy</strong>
-                <button aria-label="Fermer" onClick={()=>popup.current.close()}><X size={20}/></button>
-              </div>
-              <img loading="lazy" src={certificate + ".png"} alt="Attestation de fin de cours Introduction to Cybersecurity délivrée à Anass Rjeb le 17 décembre 2026 par Cisco Networking Academy, avec le QR code de vérification."/>
-              <div className="certificateLinks">
-                <a href={certificate + ".pdf"} target="_blank" rel="noopener noreferrer">Ouvrir le PDF <ExternalLink size={15}/></a>
-                <a href={certificate + ".pdf"} download>Télécharger <Download size={15}/></a>
-              </div>
-            </dialog>
-          </article>
+    <article className="course" id="certification" aria-labelledby="certificateName">
+      <div className="courseInfo">
+        <div className="courseHead">
+          <SiCisco size={54} aria-hidden="true" />
+          <span>Cisco Networking Academy</span>
+          <time dateTime="2026-12-17">17 décembre 2026</time>
         </div>
+        <h3 lang="en" id="certificateName">Introduction to Cybersecurity</h3>
+        <p>Ce cours porte sur les menaces informatiques, la protection des données personnelles et la sécurité des organisations.</p>
+        <div className="courseActions">
+          <button onClick={open} aria-haspopup="dialog">
+            <Maximize2 size={15} /> Voir l’attestation
+          </button>
+          <a href={certificate + ".pdf"} download="Cisco-Introduction-to-Cybersecurity.pdf">
+            <Download size={16} /> Télécharger le PDF
+          </a>
+        </div>
+      </div>
+      <div className="certificateArt" aria-hidden="true">
+        <svg className="certificateWaves" viewBox="0 0 600 320" fill="none">
+          {Array.from({ length: 24 }, (_, i) => (
+            <ellipse key={i} cx="310" cy="160" rx={344 - 6 * i} ry={128 - 2 * i}
+              transform={"rotate(" + (i * 2 - 37) + " 310 160)"} />
+          ))}
+        </svg>
+      </div>
+      <button className="certificatePreview" aria-label="Agrandir l’attestation Cisco" aria-haspopup="dialog" onClick={open}>
+        <img width="1584" height="1224" loading="lazy" src={certificate + ".png"} alt="" />
+      </button>
+      <dialog ref={popup} aria-labelledby="courseTitle" onClick={event => {
+        if (event.target === popup.current) popup.current.close();
+      }}>
+        <div className="dialogHead">
+          <strong id="courseTitle">Cisco Networking Academy</strong>
+          <button aria-label="Fermer l’attestation" onClick={() => popup.current.close()}><X size={20}/></button>
+        </div>
+        <img loading="lazy" src={certificate + ".png"} alt="Attestation de fin de cours Introduction to Cybersecurity délivrée à Anass Rjeb le 17 décembre 2026 par Cisco Networking Academy, avec le QR code de vérification."/>
+        <div className="certificateLinks">
+          <a href={certificate + ".pdf"} target="_blank" rel="noopener noreferrer">Ouvrir le PDF <ExternalLink size={15}/></a>
+          <a href={certificate + ".pdf"} download>Télécharger <Download size={15}/></a>
+        </div>
+      </dialog>
+    </article>
+  );
+}
+
+export default function Education() {
+  return (
+    <section id="education" className="section" aria-labelledby="educationTitle">
+      <div className="wrap">
+        <div className="educationHead">
+          <h2 id="educationTitle">Parcours <em>académique</em><span>.</span></h2>
+          <a className="cvLink" href={cv} download="CV_Anass_Rjeb.pdf"><Download size={17}/> Télécharger mon CV</a>
+        </div>
+        <ol className="timeline" aria-label="Formation">
+          {studies.map(({ start, end, degree, field, school, icon: Icon, grade, current }, i) => (
+            <li key={degree} aria-current={current ? "step" : undefined} style={{ "--step": i }}>
+              <span className="milestone" aria-hidden="true"><Icon size={26} strokeWidth={1.65}/></span>
+              <div className="studyPeriod">
+                <span className="years"><time>{start}</time> – <time>{end}</time></span>
+                {current
+                  ? <span className="progressLabel">En cours</span>
+                  : <span className="grade"><Award aria-hidden="true" size={15}/>{grade}</span>}
+              </div>
+              <h3>{degree} <span>en {field}</span></h3>
+              <p>{school}</p>
+            </li>
+          ))}
+        </ol>
+        <Certificate />
       </div>
     </section>
   );
