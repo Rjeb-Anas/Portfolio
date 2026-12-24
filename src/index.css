@@ -91,7 +91,7 @@ p { color: var(--muted); }
   backdrop-filter: blur(18px);
 }
 .navbar, .sectionHead, .footerLine, .projectLinks, .dialogHead,
-.certificateLinks, .contactGrid, .contactActions > div, .heroFoot {
+.certificateLinks, .heroFoot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -237,7 +237,7 @@ h1 span, h2 span, #presentations-title span {
   padding-block: clamp(74px, 6.6vw, 104px);
   border-top: 1px solid var(--line);
 }
-.sectionHead, .contactGrid { gap: 28px; }
+.sectionHead { gap: 28px; }
 h2 {
   font-size: clamp(40px, 3.7vw, 56px);
   letter-spacing: -.06em;
@@ -252,7 +252,7 @@ h3 { font-size: clamp(22px, 1.95vw, 30px); line-height: 1.22; }
 #projects, #education { background: var(--panel); }
 #projects { padding-top: clamp(54px, 4.45vw, 76px); }
 .subLink, .projectLinks a, .other span, .certificateLinks a,
-.contactActions > div a, .footerLine a, .domains a {
+.footerLine a, .domains a {
   font-size: 14px;
   font-weight: 660;
 }
@@ -340,7 +340,7 @@ h3 { font-size: clamp(22px, 1.95vw, 30px); line-height: 1.22; }
   gap: 10px;
   flex-wrap: wrap;
 }
-.projectLinks a, .domains a, .contactActions > div a, .certificateLinks a { padding-block: 8px; }
+.projectLinks a, .domains a, .certificateLinks a { padding-block: 8px; }
 .projectLinks a:first-child, .other span, .certificateLinks a, .domains a { color: var(--link); }
 .projectLinks a:first-child:hover, .certificateLinks a:hover, .domains a:hover { color: var(--ink); }
 .othersToggle {

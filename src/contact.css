@@ -1,0 +1,137 @@
+.contact {
+  display: grid;
+  align-items: center;
+  min-height: min(800px, 100svh - var(--nav) - 88px);
+}
+.contactGrid {
+  display: grid;
+  grid-template-columns: 47% 45%;
+  align-items: center;
+  justify-content: space-between;
+}
+.contactIntro h2 {
+  margin: 23px 0 14px -.035em;
+  font-size: clamp(50px, 6.25vw, 96px);
+  font-weight: 650;
+  letter-spacing: -.075em;
+}
+.contactIntro h2 em { font-size: 1.06em; }
+.contactIntro p {
+  max-width: 46ch;
+  font-size: clamp(16px, 1.28vw, 19px);
+  letter-spacing: -.01em;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+.contactLocation {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.1vw, 36px);
+  margin-block: 18px -6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.contactLocation .location { flex-shrink: 0; }
+.contactLocation time { display: inline; }
+.flight {
+  flex-shrink: 1;
+  width: 55%;
+  max-width: 322px;
+  min-width: 0;
+  color: var(--muted);
+  margin-bottom: 5%;
+}
+.flightPath { opacity: .8; vector-effect: non-scaling-stroke; stroke-width: 1.25px; }
+.contactActions { border-top: 1px solid var(--border); }
+.contactActions li { border-bottom: 1px solid var(--border); }
+.contactActions a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(15px, 1.65vw, 26px);
+  padding: clamp(22px, 2vw, 32px) 0;
+  line-height: 1.4;
+}
+.contactIcon, .contactArrow {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.contactIcon {
+  width: clamp(50px, 4.2vw, 64px);
+  aspect-ratio: 1;
+  background: var(--panel);
+  color: var(--ink);
+}
+.contactLabel {
+  display: grid;
+  gap: 3px;
+}
+.contactLabel strong {
+  font-weight: 680;
+  font-size: clamp(22px, 1.9vw, 29px);
+  letter-spacing: -.045em;
+}
+.contactLabel span { color: var(--muted); font-size: 14px; }
+.contactArrow {
+  width: 46px;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+}
+.contactActions li:first-child .contactArrow {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+}
+.contactActions li a:is(:hover, :focus-visible) .contactArrow {
+  background: var(--link);
+  color: var(--paper);
+  border-color: transparent;
+}
+.contactActions a:focus-visible { color: var(--link); }
+@media (max-width: 960px) {
+  .contactGrid { grid-template-columns: 49% 46%; }
+  .contactLocation { gap: 12px; font-size: 13px; }
+  .contactLocation time { margin-left: 3px; padding-left: 10px; }
+  .contactLabel span { font-size: 13px; }
+  .contactIcon { width: 46px; }
+  .contactIcon svg { width: 22px; }
+  .contactArrow { width: 40px; }
+}
+@media (max-width: 740px) {
+  .contact { padding-block: 52px 42px; min-height: min(830px, 100svh - var(--nav) - 142px); }
+  .contactGrid { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .contactIntro h2 { font-size: clamp(42px, 12vw, 70px); margin-block: 17px 11px; }
+  .contactIntro p { max-width: 52ch; }
+  .contactLocation { margin-block: 18px 0; gap: 6%; }
+  .flight { max-width: 250px; margin-bottom: 4%; }
+  .contactActions a { padding-block: 18px; gap: 16px; }
+  .contactLabel strong { font-size: 20px; }
+  .contactLabel { gap: 1px; }
+}
+@media (max-width: 520px), (min-width: 741px) and (max-width: 960px) {
+  .flightPath { stroke-width: 1px; stroke-dasharray: 2 4; }
+}
+@media (max-width: 380px) {
+  .contactActions a { gap: 12px; }
+  .contactIcon { width: 41px; }
+  .contactArrow { width: 36px; }
+  .contactLocation { gap: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contactGrid.revealed .flightPath { animation: flightLine 1.05s var(--ease) .18s backwards; }
+  .contactGrid.revealed .plane { animation: takeOff 1.05s var(--ease) .18s backwards; }
+  .contactGrid.revealed li { animation: rise .48s var(--ease) backwards; }
+  .contactGrid.revealed li:nth-child(2) { animation-delay: .08s; }
+  .contactGrid.revealed li:nth-child(3) { animation-delay: .16s; }
+  .contactArrow, .contactArrow svg, .contactIcon svg {
+    transition: background-color .25s, color .25s, transform .35s var(--ease);
+  }
+  .contactActions a:is(:hover, :focus-visible) .contactIcon svg { transform: scale(1.12); }
+  .contactActions a:is(:hover, :focus-visible) .contactArrow svg { transform: translate(2px, -2px); }
+  .contactActions a[download]:is(:hover, :focus-visible) .contactArrow svg { transform: translateY(2px); }
+  @keyframes flightLine { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes takeOff {
+    from { transform: translate(-122px, 44px); opacity: 0; }
+    35% { opacity: 1; }
+  }
+}

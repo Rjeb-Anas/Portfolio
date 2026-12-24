@@ -1,21 +1,8 @@
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { cv, github, linkedin } from "../data/profile";
 import Globe from "./Globe";
-
-const time = new Intl.DateTimeFormat("fr-FR", {
-  timeZone: "Africa/Casablanca", hour: "2-digit", minute: "2-digit",
-});
-
-function LocalTime() {
-  const [now, setNow] = useState(() => time.format());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(time.format()), 10000);
-    return () => clearInterval(timer);
-  }, []);
-  return <span className="location"><MapPin size={16} /> Fès, Maroc <time>{now}</time></span>;
-}
+import LocalTime from "./LocalTime";
 
 export default function Hero() {
   return (

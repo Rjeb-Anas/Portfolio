@@ -8,6 +8,7 @@ import "./motion.css";
 import "./skills.css";
 import "./responsive.css";
 import "./education.css";
+import "./contact.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
