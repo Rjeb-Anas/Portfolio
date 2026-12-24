@@ -150,7 +150,7 @@ nav [aria-current]::before {
   padding-block: 42px;
 }
 .intro { position: relative; z-index: 1; }
-.actions, .social, .location, .experiments, .tools, .timeline li div, .courseHead, .availability {
+.actions, .social, .location, .experiments, .timeline li div, .courseHead, .availability {
   display: flex;
   align-items: center;
 }
@@ -318,13 +318,12 @@ h3 { font-size: clamp(22px, 1.95vw, 30px); line-height: 1.22; }
 }
 .details h3, .details h4 { margin-top: 8px; }
 .details h4 { font-size: clamp(20px, 1.55vw, 24px); line-height: 1.24; letter-spacing: -.038em; }
-.details p, .domains p, .timeline p, .course p, .other p {
+.details p, .timeline p, .course p, .other p {
   font-size: 15px;
   line-height: 1.7;
 }
 .details p { margin: 11px 0 21px; max-width: 56ch; }
-.tags, .tools ul { display: flex; flex-wrap: wrap; gap: 7px; }
-.tags { margin-top: auto; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
 .tags li {
   font: 500 12px/1.5 Plex, monospace;
   background: var(--paper);

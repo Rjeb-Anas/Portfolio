@@ -5,6 +5,7 @@ import App from "./App";
 import "./index.css";
 import "./sections.css";
 import "./motion.css";
+import "./skills.css";
 import "./responsive.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(

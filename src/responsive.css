@@ -9,7 +9,6 @@
 }
 @media (max-width: 1220px) {
   .wrap { width: 89%; }
-  .domains { grid-template-columns: 1fr 1fr; }
   .button { padding: 14px 19px; }
   .heroGrid { min-height: 540px; }
 }
@@ -75,11 +74,6 @@
   .details p { margin: 9px 0 16px; }
   .projectLinks { margin-top: 20px; padding-top: 10px; }
   .othersToggle { margin-top: 32px; }
-  .domains { grid-template-columns: 1fr; gap: 28px; margin: 34px 0; }
-  .domains article { display: grid; grid-template-columns: 26px 1fr; gap: 6px 14px; }
-  .domains h3 { margin: 0; }
-  .domains p, .domains a { grid-column: 2; margin: 0; justify-self: start; }
-  .tools { align-items: flex-start; gap: 16px; flex-direction: column; }
   .educationGrid { margin-top: 38px; }
   .timeline li { padding-left: 21px; }
   .other h3 { font-size: 18px; }

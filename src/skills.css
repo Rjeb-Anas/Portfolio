@@ -1,0 +1,129 @@
+.skills { padding-block: clamp(56px, 5.2vw, 84px); }
+.domains { margin-top: clamp(30px, 3.1vw, 50px); }
+.domains article {
+  display: grid;
+  grid-template-columns: minmax(285px, 29%) 1fr;
+  gap: 20px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 23px 0;
+}
+.domains article:last-child { padding-bottom: 0; }
+.domainTitle {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 16px;
+}
+.domainTitle > svg { color: var(--link); }
+.domainTitle h3 { font-size: clamp(20px, 1.55vw, 24px); letter-spacing: -.04em; }
+.domainTitle a { grid-column: 2; justify-self: start; padding-block: 5px; font-size: 13px; }
+.skillList {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  row-gap: 25px;
+}
+.skillList li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding-inline: 4px;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 620;
+  font-size: 13px;
+  letter-spacing: -.012em;
+  line-height: 1.4;
+}
+.skillLogo {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  width: 46px;
+  color: var(--logo, var(--ink));
+}
+.skillLogo .lucide { stroke-width: 1.8; }
+.skillLogo.green { --logo: #08846d; }
+.skillLogo.violet { --logo: #7850c6; }
+.skillLogo.blue { --logo: #2264cb; }
+.skillLogo.amber { --logo: #b86500; }
+.skillLogo.red { --logo: #d94139; }
+.skillLogo.php { --logo: #666aa2; }
+.skillLogo.php svg { width: 43px; height: 35px; }
+.skillLogo.js { --logo: #f7d526; }
+.skillLogo.js svg { background: #151618; border-radius: 2px; }
+.skillLogo.c { --logo: #396b9c; }
+.skillLogo.cpp { --logo: #075aac; }
+.skillLogo.html { --logo: #e34f26; }
+.skillLogo.css { --logo: #2566b5; }
+.skillLogo.react { --logo: #0086ae; }
+.skillLogo.tailwind { --logo: #008db2; }
+.skillLogo.mysql { --logo: #12688e; }
+.skillLogo.mysql svg { width: 40px; height: 40px; margin-top: -3px; }
+.skillLogo.windows, .skillLogo.vscode { --logo: #087ac4; }
+.skillLogo.git { --logo: #ed4b2d; }
+.skillLogo.cisco { --logo: #007ea8; }
+.skillLogo.cisco svg { width: 42px; height: 42px; margin-top: -4px; }
+.skillLogo.xampp { --logo: #ed6920; }
+[data-theme="dark"] .skillLogo {
+  color: color-mix(in srgb, var(--logo, var(--ink)) 65%, white);
+}
+[data-theme="dark"] .skillLogo.js { color: var(--logo); }
+[data-theme="dark"] .skillLogo.react { color: #61dafb; }
+[data-theme="dark"] .skillLogo.tailwind { color: #38bdf8; }
+
+@media (max-width: 1199px) {
+  .skillList:has(li:nth-child(8)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 940px) {
+  .domains article { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .domainTitle { grid-template-columns: auto 1fr auto; }
+  .domainTitle a { grid-column: 3; }
+}
+@media (max-width: 640px) {
+  .domains article { gap: 18px; padding: 26px 0; }
+  .domainTitle { grid-template-columns: auto 1fr; column-gap: 12px; }
+  .domainTitle a { grid-column: 2; }
+  .domainTitle > svg { width: 25px; }
+  .skillList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 21px;
+  }
+  .skillList li { width: 33.333%; font-size: 12px; gap: 7px; }
+  .skillList:has(li:nth-child(8)) li { width: 25%; }
+  .skillLogo svg { width: 26px; height: 26px; }
+  .skillLogo.cisco svg, .skillLogo.mysql svg { height: 36px; width: 36px; }
+}
+@media (max-width: 374px) {
+  .skillList li { padding-inline: 1px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .domainTitle.revealed > svg {
+    stroke-dasharray: 115;
+    animation: sketch 1.15s var(--ease) backwards;
+  }
+  .skillList li.revealed {
+    animation-delay: calc(var(--order) * 65ms);
+  }
+  .revealed .skillLogo svg {
+    animation: var(--motion) .72s ease-in-out calc(.32s + var(--order) * 65ms);
+  }
+  .skillList li:is(:hover, :active) .skillLogo {
+    animation: var(--motion) .65s ease-in-out;
+  }
+  .domainTitle:focus-within > svg { color: var(--accent); }
+
+  @keyframes sketch { from { stroke-dashoffset: 115; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes flip { 50% { transform: perspective(160px) rotateY(180deg); } to { transform: perspective(160px) rotateY(360deg); } }
+  @keyframes turn { 45% { transform: rotate(-24deg) scale(1.13); } 72% { transform: rotate(8deg); } }
+  @keyframes slide { 32% { transform: translateX(5px); } 65% { transform: translateX(-4px); } }
+  @keyframes bounce { 36% { transform: translateY(-6px); } 68% { transform: translateY(1px); } 84% { transform: translateY(-2px); } }
+  @keyframes scan { 36% { transform: scale(1.15); } 70% { transform: scale(.93); } }
+  @keyframes lock { 35% { transform: translateY(-3px); } 60% { transform: translateY(1px) scaleY(.91); } }
+  @keyframes tilt { 25% { transform: rotate(-11deg); } 55% { transform: rotate(12deg); } 80% { transform: rotate(-4deg); } }
+}

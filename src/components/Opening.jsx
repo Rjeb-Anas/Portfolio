@@ -1,5 +1,4 @@
 import { useLayoutEffect } from "react";
-import { ArrowRight } from "lucide-react";
 import Brand from "./Brand";
 
 export default function Opening({ finish }) {
@@ -32,7 +31,6 @@ export default function Opening({ finish }) {
           </svg>
           <div className="signature"><Brand/><span>Anass Rjeb</span></div>
         </div>
-        <button onClick={finish}>Passer <ArrowRight size={17} /></button>
       </div>
     </div>
   );

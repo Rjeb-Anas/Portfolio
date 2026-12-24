@@ -16,7 +16,7 @@ export default function useMotion() {
         }
       }
     });
-    document.querySelectorAll(".project,.domains article,.timeline li,.course,.contactGrid")
+    document.querySelectorAll(".project,.domainTitle,.skillList li,.timeline li,.course,.contactGrid")
       .forEach(node => observer.observe(node));
     return () => observer.disconnect();
   }, []);
