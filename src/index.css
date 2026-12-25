@@ -121,10 +121,18 @@ nav [aria-current]::before {
 }
 .menu { display: none; }
 .theme {
+  display: grid;
+  place-items: center;
   width: 43px;
   height: 43px;
   border-radius: 50%;
   border: 1px solid var(--border);
+}
+.theme svg { grid-area: 1 / 1; }
+[data-theme="light"] .theme .lucide-sun,
+[data-theme="dark"] .theme .lucide-moon {
+  opacity: 0;
+  transform: rotate(-100deg) scale(.35);
 }
 .contactLink, .button, .othersToggle {
   font-size: 14px;

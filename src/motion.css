@@ -96,6 +96,31 @@
   .projectLinks a:first-child:hover svg, .social a:hover svg:last-child,
   .contactLink:hover svg { transform: translate(2px, -2px); }
   .button:hover, .contactLink:hover { transform: translateY(-2px); }
+  .theme svg { transition: opacity .23s, transform .52s cubic-bezier(.22,.8,.25,1.18); }
+
+  /* Les liens changent de palette au passage du cercle, sans fondu supplémentaire. */
+  .themeReveal :is(a, button, .browser, .contactArrow, a svg, .othersToggle svg) {
+    transition: none;
+  }
+  .themeReveal::view-transition { pointer-events: none; }
+  .themeReveal::view-transition-group(root),
+  .themeReveal::view-transition-old(root),
+  .themeReveal::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  .themeReveal::view-transition-new(root) {
+    animation: revealTheme .62s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes revealTheme {
+    from { clip-path: circle(0 at var(--theme-origin)); }
+    to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+  }
+  @supports not selector(::view-transition-new(root)) {
+    :root, .top, .section, .course, .contactIcon, .milestone, p {
+      transition: background-color .32s, color .32s, border-color .32s;
+    }
+  }
   .revealed { animation: rise .5s var(--ease) backwards; }
   .entering .intro, .entering .heroArt { animation: rise .55s var(--ease) 1.58s backwards; }
   .route path {
