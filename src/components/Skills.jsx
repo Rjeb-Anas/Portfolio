@@ -14,6 +14,7 @@ import { github } from "../data/profile";
 
 const domains = [
   {
+    id: "security",
     title: "Cybersécurité",
     mark: ShieldCheck,
     project: "File Integrity Checker",
@@ -27,6 +28,7 @@ const domains = [
     ],
   },
   {
+    id: "network",
     title: "Réseaux",
     mark: Network,
     project: "Simulateur VLAN & STP",
@@ -40,6 +42,7 @@ const domains = [
     ],
   },
   {
+    id: "code",
     title: "Programmation",
     mark: CodeXml,
     project: "Cours SSH & Telnet",
@@ -56,6 +59,7 @@ const domains = [
     ],
   },
   {
+    id: "data",
     title: "Données et systèmes",
     mark: Database,
     project: "Patrimoine",
@@ -69,6 +73,7 @@ const domains = [
     ],
   },
   {
+    id: "tools",
     title: "Outils",
     mark: Wrench,
     project: "Code du portfolio",
@@ -85,26 +90,34 @@ const domains = [
 
 export default function Skills() {
   return (
-    <section className="section skills" id="skills">
+    <section className="section skills" id="skills" aria-labelledby="skillsTitle">
       <div className="wrap">
-        <h2>Compétences<span>.</span></h2>
-        <div className="domains">
-          {domains.map(({ title, mark: Mark, project, href, skills }) => (
-            <article key={title}>
+        <div className="skillsIntro">
+          <div>
+            <p className="skillsEyebrow">Compétences techniques · 5 domaines</p>
+            <h2 id="skillsTitle">Compétences <em>en pratique</em><span>.</span></h2>
+          </div>
+          <p>Cybersécurité, réseaux et développement web, avec des compétences mises en pratique dans mes projets et mes cours interactifs.</p>
+        </div>
+        <div className="domains" aria-label="Domaines de compétences">
+          {domains.map(({ id, title, mark: Mark, project, href, skills }, index) => (
+            <article key={id} id={"skill-" + id} aria-labelledby={"skill-title-" + id}
+              className={"domainCard" + (index === 0 ? " skillsFeature" : "")}>
               <div className="domainTitle">
                 <Mark size={30} strokeWidth={1.65} aria-hidden="true"/>
-                <h3>{title}</h3>
+                <h3 id={"skill-title-" + id}>{title}</h3>
+                <span className="domainIndex">{String(index + 1).padStart(2, "0")} <span aria-hidden="true">/</span> 05</span>
                 <a href={href} target={href.startsWith("#") ? undefined : "_blank"} rel="noopener noreferrer">
-                  {project} <ArrowUpRight size={15}/>
+                  <span>Projet en pratique</span> <span>{project}</span> <ArrowUpRight size={15}/>
                 </a>
               </div>
-              <ul className="skillList" style={{ "--count": skills.length }}>
+              <ul className="skillList" aria-label={"Compétences " + title} style={{ "--count": skills.length }}>
                 {skills.map(([label, Logo, color, motion], index) => (
                   <li key={label} style={{ "--order": index, "--motion": motion }}>
                     <span className={"skillLogo " + color} aria-hidden="true">
                       <Logo size={30}/>
                     </span>
-                    {label}
+                    <span className="skillName">{label}</span>
                   </li>
                 ))}
               </ul>
